@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Nervensystem-Check für Führungskräfte · fit2aligned</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kostenloser Selbst-Check für Führungskräfte. 12 Aussagen, 4 Bereiche, 10 Min. Powered by fit2aligned.com.">
+<style>
+  :root{--cream:#f5efe4;--ink:#2c3a30;--terra:#a35d3a;--gold:#b8924a;--card:#ffffff;--muted:#7a7268}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:16px}
+  .ns-wrap{max-width:680px;margin:0 auto;padding:32px 20px}
+  .ns-eyebrow{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--terra);text-transform:uppercase;margin-bottom:8px}
+  h1{font-family:Georgia,serif;font-size:32px;font-weight:400;font-style:italic;line-height:1.2;margin-bottom:14px}
+  .ns-lead{font-size:17px;color:#5a5147;margin-bottom:28px;line-height:1.55}
+  .ns-card{background:var(--card);border:1px solid rgba(0,0,0,0.08);border-radius:8px;padding:24px;margin-bottom:18px}
+  .ns-q{font-weight:600;margin-bottom:14px;font-size:16px}
+  .ns-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+  .ns-scale label{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--muted);padding:10px 4px;border:1px solid rgba(0,0,0,0.08);border-radius:6px}
+  .ns-scale label:hover{border-color:var(--terra);background:rgba(184,146,74,0.08)}
+  .ns-scale input{accent-color:var(--terra)}
+  .ns-scale-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;padding:0 4px}
+  .ns-btn{background:var(--terra);color:#fff;border:none;padding:14px 24px;border-radius:6px;font-weight:600;cursor:pointer;font-size:15px;width:100%;margin-top:12px}
+  .ns-btn:hover{background:#864424}
+  .ns-result{padding:24px;background:var(--card);border-left:4px solid var(--gold);border-radius:6px;margin-top:24px;display:none}
+  .ns-result.show{display:block}
+  .ns-result h2{font-family:Georgia,serif;font-style:italic;font-size:24px;margin-bottom:8px}
+  .ns-score{font-size:48px;font-weight:300;color:var(--terra);margin:8px 0}
+  .ns-zone{font-size:16px;font-weight:600;margin-bottom:12px}
+  .ns-tools{margin-top:16px;font-size:14px;line-height:1.6}
+  .ns-tools li{margin:6px 0 6px 22px}
+  .ns-foot{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid rgba(0,0,0,0.08);font-size:13px;color:var(--muted)}
+  .ns-foot a{color:var(--terra);text-decoration:none;font-weight:500}
+  .ns-foot a:hover{text-decoration:underline}
+  @media(max-width:480px){h1{font-size:26px}.ns-scale label{padding:8px 2px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="ns-wrap">
+  <div class="ns-eyebrow">Selbst-Check · 10 Min</div>
+  <h1>Nervensystem-Check für Führungskräfte</h1>
+  <p class="ns-lead">12 Aussagen aus dem Berufs- und Privatalltag. Vier Bereiche. Markiere wie sehr jede Aussage auf dich zutrifft.</p>
+  <form id="nsForm" novalidate>
+    <div id="nsQuestions"></div>
+    <button type="submit" class="ns-btn">Auswertung anzeigen</button>
+  </form>
+  <div id="nsResult" class="ns-result" aria-live="polite">
+    <h2>Dein Score</h2>
+    <div class="ns-score" id="nsScoreNum"></div>
+    <div class="ns-zone" id="nsZone"></div>
+    <div id="nsZoneText"></div>
+    <div class="ns-tools">
+      <strong>Drei Mini-Tools (je 60 Sek):</strong>
+      <ul>
+        <li><strong>Atmung:</strong> 4 Sek einatmen, 6-8 Sek ausatmen, 8 Atemzüge.</li>
+        <li><strong>Erden:</strong> Füße flach, Ferse-Ballen drücken, 6x pro Seite.</li>
+        <li><strong>Stimm-Check vor Meeting:</strong> 1 Satz laut sagen. Spüre Tonhöhe + Tempo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ns-foot">
+    <p>Powered by <a href="https://fit2aligned.com/nervensystem-check/" target="_blank" rel="noopener">fit2aligned.com · Patricia Lützen</a></p>
+    <p style="margin-top:6px;font-size:12px">Open-Source Widget unter MIT-Lizenz · embeddable via iframe</p>
+  </div>
+</div>
+<script>
+(function(){
+  var QUESTIONS = [
+    {area:"Stress-Reaktivität", q:"Ich werde in Meetings schneller wütend oder ungeduldig als noch vor 6 Monaten."},
+    {area:"Stress-Reaktivität", q:"Ich treffe Entscheidungen reflexiver, statt mir Zeit zu nehmen."},
+    {area:"Stress-Reaktivität", q:"Bei kritischen Fragen verteidige ich, statt zu prüfen."},
+    {area:"Erholungsfähigkeit", q:"Wochenenden bringen mir kaum noch Energie zurück."},
+    {area:"Erholungsfähigkeit", q:"Ich wache zwischen 3 und 5 Uhr auf, mit dem Kopf voll."},
+    {area:"Erholungsfähigkeit", q:"Urlaub fühlt sich an wie noch ein Termin."},
+    {area:"Beziehungsklarheit", q:"Themen die mir vor 2 Jahren wichtig waren sind jetzt egal."},
+    {area:"Beziehungsklarheit", q:"Ich halte innere Distanz zu Menschen die mir nahe stehen."},
+    {area:"Beziehungsklarheit", q:"Ich höre seltener wirklich zu, höre eher um zu antworten."},
+    {area:"Embodiment", q:"Ich habe morgens Kiefer-Verspannung."},
+    {area:"Embodiment", q:"Meine Atmung kommt nicht ganz unten an."},
+    {area:"Embodiment", q:"Schultern hochgezogen ist Standard, nicht Ausnahme."}
+  ];
+  var SCALE_LABELS = ["Trifft gar nicht zu","Eher nicht","Manchmal","Häufig","Trifft voll zu"];
+  var container = document.getElementById('nsQuestions');
+  QUESTIONS.forEach(function(item, idx) {
+    var card = document.createElement('div');
+    card.className = 'ns-card';
+    card.innerHTML = '<div class="ns-q">' + (idx+1) + '. ' + item.q + '</div><div class="ns-scale">' +
+      [0,1,2,3,4].map(function(v){ return '<label><input type="radio" name="q'+idx+'" value="'+v+'" required><span>'+v+'</span></label>'; }).join('') +
+      '</div><div class="ns-scale-meta"><span>'+SCALE_LABELS[0]+'</span><span>'+SCALE_LABELS[4]+'</span></div>';
+    container.appendChild(card);
+  });
+  document.getElementById('nsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var score = 0, answered = 0;
+    QUESTIONS.forEach(function(_, idx){
+      var checked = document.querySelector('input[name="q'+idx+'"]:checked');
+      if (checked) { score += parseInt(checked.value, 10); answered++; }
+    });
+    if (answered < QUESTIONS.length) { alert('Bitte alle '+QUESTIONS.length+' Fragen beantworten.'); return; }
+    var zone, zoneText;
+    if (score <= 16) { zone = "Im Fluss"; zoneText = "Dein Nervensystem ist überwiegend reguliert. Halte die Praktiken die dir gut tun. Routine vor Intensität."; }
+    else if (score <= 32) { zone = "Angespannt aber funktional"; zoneText = "Aktivierung steigt, du funktionierst noch. Jetzt ist der Moment für tägliche Mikro-Praxis. Nicht warten bis es kippt."; }
+    else { zone = "Über der Schmerzgrenze"; zoneText = "Dein System sitzt in chronischer Aktivierung oder Shutdown. Sprich mit jemandem (Coach, Hausarzt, Therapie). Nicht alleine sortieren."; }
+    document.getElementById('nsScoreNum').textContent = score + ' / 48';
+    document.getElementById('nsZone').textContent = '→ ' + zone;
+    document.getElementById('nsZoneText').textContent = zoneText;
+    document.getElementById('nsResult').classList.add('show');
+    document.getElementById('nsResult').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+</script>
+</body>
+</html>
